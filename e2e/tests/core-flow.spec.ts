@@ -47,7 +47,7 @@ test.describe.serial("core user journey", () => {
   });
 
   test("create a project", async () => {
-    await page.getByRole("link", { name: "Projects" }).click();
+        await page.getByRole("link", { name: "Projects", exact: true }).click();
     await page.getByRole("button", { name: "New project" }).first().click();
     await page.getByLabel("Name", { exact: true }).fill("Launch Plan");
     await page.getByRole("button", { name: "Create project" }).click();
@@ -56,11 +56,12 @@ test.describe.serial("core user journey", () => {
   });
 
   test("create, update and assign tasks", async () => {
-    await page.getByRole("button", { name: "New task" }).click();
-    await page.getByLabel("Title", { exact: true }).fill("Write release notes");
-    await page.getByLabel("Priority").selectOption("high");
-    await page.getByLabel("Assignee").selectOption({ label: user.name });
-    await page.getByRole("button", { name: "Create task" }).click();
+        await page.getByRole("button", { name: "New task" }).click();
+    const dialog = page.getByRole("dialog", { name: "Create task" });
+    await dialog.getByLabel("Title", { exact: true }).fill("Write release notes");
+    await dialog.getByLabel("Priority").selectOption("high");
+    await dialog.getByLabel("Assignee").selectOption({ label: user.name });
+    await dialog.getByRole("button", { name: "Create task" }).click();
 
     const card = page.getByTestId("column-todo").getByTestId("task-card").filter({ hasText: "Write release notes" });
     await expect(card).toBeVisible();

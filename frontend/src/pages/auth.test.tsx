@@ -26,7 +26,7 @@ describe("auth pages", () => {
     const post = vi.spyOn(api, "post");
     renderPage(<LoginPage />);
     await userEvent.type(screen.getByLabelText("Email"), "not-an-email");
-    await userEvent.type(screen.getByLabelText("Password"), "whatever1");
+    await userEvent.type(screen.getByLabelText(/^Password/), "whatever1");
     await userEvent.click(screen.getByRole("button", { name: "Sign in" }));
     expect(await screen.findByText("Enter a valid email address")).toBeInTheDocument();
     expect(post).not.toHaveBeenCalled();
@@ -36,7 +36,7 @@ describe("auth pages", () => {
     vi.spyOn(api, "post").mockResolvedValue({ data: { access_token: "A", refresh_token: "R", token_type: "bearer" } });
     renderPage(<LoginPage />);
     await userEvent.type(screen.getByLabelText("Email"), "alice@taskflow.dev");
-    await userEvent.type(screen.getByLabelText("Password"), "Password123!");
+    await userEvent.type(screen.getByLabelText(/^Password/), "Password123!");
     await userEvent.click(screen.getByRole("button", { name: "Sign in" }));
     await waitFor(() => expect(useAuthStore.getState().accessToken).toBe("A"));
     expect(useAuthStore.getState().refreshToken).toBe("R");
@@ -47,7 +47,7 @@ describe("auth pages", () => {
     renderPage(<RegisterPage />);
     await userEvent.type(screen.getByLabelText("Full name"), "Test User");
     await userEvent.type(screen.getByLabelText("Email"), "t@example.com");
-    await userEvent.type(screen.getByLabelText("Password"), "short");
+    await userEvent.type(screen.getByLabelText(/^Password/), "short");
     await userEvent.click(screen.getByRole("button", { name: "Create account" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(/at least 8 characters/i);
     expect(post).not.toHaveBeenCalled();

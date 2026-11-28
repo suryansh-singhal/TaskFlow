@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+backend/*.db
+
+# Node
+node_modules/
+frontend/dist/
+e2e/playwright-report/
+e2e/test-results/
+*.tsbuildinfo
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# Runtime data
+uploads/
+outbox/
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/

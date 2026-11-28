@@ -206,7 +206,8 @@ curl -s localhost:8080/api/v1/workspaces -H "Authorization: Bearer $TOKEN"
 ### Fastest: Docker Compose (recommended)
 
 ```bash
-git clone <your-repo-url> taskflow && cd taskflow
+git clone https://github.com/suryansh-singhal/TaskFlow.git
+cd TaskFlow
 docker compose up --build
 # open http://localhost:8080   (API docs: http://localhost:8080/api/docs)
 ```

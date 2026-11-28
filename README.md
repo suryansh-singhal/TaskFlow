@@ -120,19 +120,111 @@ erDiagram
   users ||--o{ notifications : receives
   workspaces ||--o{ activity_logs : records
 
-  users { uuid id PK; string email UK; string password_hash; string full_name; string avatar_color; bool is_active }
-  refresh_tokens { uuid id PK; uuid user_id FK; uuid family_id; string token_hash UK; datetime expires_at; datetime revoked_at }
-  workspaces { uuid id PK; string name; string slug UK; uuid owner_id FK }
-  workspace_members { uuid id PK; uuid workspace_id FK; uuid user_id FK; enum role "owner|admin|member" }
-  invitations { uuid id PK; uuid workspace_id FK; string email; enum role; string token_hash UK; datetime expires_at; datetime accepted_at }
-  projects { uuid id PK; uuid workspace_id FK; string name; string key "UK per workspace"; enum status; enum priority; date deadline }
-  tasks { uuid id PK; uuid project_id FK; uuid workspace_id FK; int number "UK per project"; string title; text description; enum status; enum priority; date due_date; float position; uuid assignee_id FK; uuid reporter_id FK; datetime completed_at }
-  labels { uuid id PK; uuid workspace_id FK; string name "UK per workspace"; string color }
-  subtasks { uuid id PK; uuid task_id FK; string title; bool is_done; float position }
-  comments { uuid id PK; uuid task_id FK; uuid author_id FK; uuid parent_id FK; text body }
-  attachments { uuid id PK; uuid task_id FK; string filename; string stored_name UK; string content_type; int size_bytes }
-  notifications { uuid id PK; uuid user_id FK; enum type; string title; bool is_read }
-  activity_logs { uuid id PK; uuid workspace_id FK; uuid project_id FK; uuid task_id FK; uuid actor_id FK; string action; string summary }
+  users {
+    uuid id PK
+    string email UK
+    string password_hash
+    string full_name
+    string avatar_color
+    bool is_active
+  }
+  refresh_tokens {
+    uuid id PK
+    uuid user_id FK
+    uuid family_id
+    string token_hash UK
+    datetime expires_at
+    datetime revoked_at
+  }
+  workspaces {
+    uuid id PK
+    string name
+    string slug UK
+    uuid owner_id FK
+  }
+  workspace_members {
+    uuid id PK
+    uuid workspace_id FK
+    uuid user_id FK
+    enum role
+  }
+  invitations {
+    uuid id PK
+    uuid workspace_id FK
+    string email
+    enum role
+    string token_hash UK
+    datetime expires_at
+    datetime accepted_at
+  }
+  projects {
+    uuid id PK
+    uuid workspace_id FK
+    string name
+    string key "UK per workspace"
+    enum status
+    enum priority
+    date deadline
+  }
+  tasks {
+    uuid id PK
+    uuid project_id FK
+    uuid workspace_id FK
+    int number "UK per project"
+    string title
+    text description
+    enum status
+    enum priority
+    date due_date
+    float position
+    uuid assignee_id FK
+    uuid reporter_id FK
+    datetime completed_at
+  }
+  labels {
+    uuid id PK
+    uuid workspace_id FK
+    string name "UK per workspace"
+    string color
+  }
+  subtasks {
+    uuid id PK
+    uuid task_id FK
+    string title
+    bool is_done
+    float position
+  }
+  comments {
+    uuid id PK
+    uuid task_id FK
+    uuid author_id FK
+    uuid parent_id FK
+    text body
+  }
+  attachments {
+    uuid id PK
+    uuid task_id FK
+    string filename
+    string stored_name UK
+    string content_type
+    int size_bytes
+  }
+  notifications {
+    uuid id PK
+    uuid user_id FK
+    enum type
+    string title
+    bool is_read
+  }
+  activity_logs {
+    uuid id PK
+    uuid workspace_id FK
+    uuid project_id FK
+    uuid task_id FK
+    uuid actor_id FK
+    string action
+    string summary
+  }
 ```
 
 Highlights: composite indexes on the hot paths (`tasks(workspace_id, assignee_id)`, `(workspace_id, due_date)`, `(workspace_id, status)`, `comments(task_id, created_at)`, `activity_logs(project_id, created_at)`), unique constraints that encode business rules (`(workspace_id, user_id)`, `(project_id, number)`), `ON DELETE CASCADE` down the tenant tree, `SET NULL` for the task assignee and activity actor. The full schema is in `backend/alembic/versions/0001_initial_schema.py`; tables are **never** auto-created.
@@ -304,12 +396,24 @@ Password-reset and invitation emails aren't sent in development — open `http:/
 
 ## Screenshots
 
-> Add your own after the first run (`docs/screenshots/`) and uncomment:
->
-> <!-- ![Dashboard](docs/screenshots/dashboard.png) -->
-> <!-- ![Kanban board](docs/screenshots/board.png) -->
-> <!-- ![Task drawer](docs/screenshots/task.png) -->
-> <!-- ![Dark mode](docs/screenshots/dark.png) -->
+Dark theme shown (a light theme is built in; toggle it from the top bar). Demo data is seeded automatically.
+
+| Dashboard | Analytics |
+|---|---|
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Team productivity and project progress](docs/screenshots/analytics.png) |
+
+| Projects | My tasks |
+|---|---|
+| ![Projects](docs/screenshots/projects.png) | ![My tasks with upcoming deadlines](docs/screenshots/my-tasks.png) |
+
+| Notification centre |
+|---|
+| ![Notifications](docs/screenshots/notifications.png) |
+
+<!-- Add these two once captured — they are the most important ones:
+![Kanban board](docs/screenshots/board.png)
+![Task detail drawer](docs/screenshots/task-drawer.png)
+-->
 
 ## Deploying to a cloud VM
 

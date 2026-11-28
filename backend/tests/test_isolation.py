@@ -69,7 +69,7 @@ def test_workspace_listing_only_shows_own(alice, mallory, helpers):
 def test_project_id_from_other_workspace_is_not_resolvable(alice, mallory, helpers):
     """Mallory owns workspace B; using Alice's project id under B's URL must fail."""
     _, project_a, _ = _setup(alice, helpers)
-    ws_b = helpers.workspace(mallory, "B")
+    ws_b = helpers.workspace(mallory, "Workspace B")
     r = mallory.get(f"/workspaces/{ws_b['id']}/projects/{project_a['id']}")
     assert r.status_code == 404
     r = mallory.post(f"/workspaces/{ws_b['id']}/projects/{project_a['id']}/tasks", {"title": "x"})
@@ -78,7 +78,7 @@ def test_project_id_from_other_workspace_is_not_resolvable(alice, mallory, helpe
 
 def test_cross_workspace_references_are_rejected(alice, mallory, helpers):
     ws_a, project_a, task_a = _setup(alice, helpers)
-    ws_b = helpers.workspace(mallory, "B")
+    ws_b = helpers.workspace(mallory, "Workspace B")
     project_b = helpers.project(mallory, ws_b)
     task_b = helpers.task(mallory, ws_b, project_b)
 
@@ -99,7 +99,7 @@ def test_cross_workspace_references_are_rejected(alice, mallory, helpers):
 
 def test_search_and_task_lists_never_leak_across_workspaces(alice, mallory, helpers):
     _setup(alice, helpers)
-    ws_b = helpers.workspace(mallory, "B")
+    ws_b = helpers.workspace(mallory, "Workspace B")
     project_b = helpers.project(mallory, ws_b)
     helpers.task(mallory, ws_b, project_b, "Launch party")
     hits = mallory.get(f"/workspaces/{ws_b['id']}/search", params={"q": "launch"}).json()

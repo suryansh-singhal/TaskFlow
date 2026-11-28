@@ -58,6 +58,7 @@ services:
     command: celery -A app.tasks.celery_app.celery_app worker --loglevel=INFO --concurrency=2
     environment: *backend-env
     volumes: [outbox:/data/outbox]
+    healthcheck: { disable: true }
     depends_on:
       migrate: { condition: service_completed_successfully }
     restart: unless-stopped
@@ -66,6 +67,7 @@ services:
     build: { context: ., dockerfile: backend/Dockerfile }
     command: celery -A app.tasks.celery_app.celery_app beat --loglevel=INFO --schedule=/tmp/celerybeat-schedule
     environment: *backend-env
+    healthcheck: { disable: true }
     depends_on:
       migrate: { condition: service_completed_successfully }
     restart: unless-stopped

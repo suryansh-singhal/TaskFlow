@@ -400,19 +400,25 @@ Password-reset and invitation emails aren't sent in development — open `http:/
 
 Dark theme shown (a light theme is built in; toggle it from the top bar). Demo data is seeded automatically.
 
-| Kanban board | tasks drawer |
-|---|---|
-![Kanban board](docs/screenshots/board.png)
+| Kanban board |
+|---|
+![Kanban board](docs/screenshots/board.png) |
 
-![Task detail drawer](docs/screenshots/task-drawer.png)
+| tasks drawer |
+|---|
+![Task detail drawer](docs/screenshots/task-drawer.png) |
 
 | Dashboard |
 |---|
 | ![Dashboard](docs/screenshots/dashboard.png) |
 
-| Projects | My tasks |
-|---|---|
-| ![Projects](docs/screenshots/projects.png) | ![My tasks with upcoming deadlines](docs/screenshots/my-tasks.png) |
+| Projects |
+|---|
+| ![Projects](docs/screenshots/projects.png) |
+
+| My tasks |
+|---|
+| ![My tasks with upcoming deadlines](docs/screenshots/my-tasks.png) |
 
 | Notification centre |
 |---|

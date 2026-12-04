@@ -28,7 +28,7 @@ function Column({
 }: { status: TaskStatus; label: string; tasks: Task[]; projectKey: string; onOpen: (id: string) => void; onAdd: (s: TaskStatus) => void; canEdit: boolean }) {
   const { setNodeRef, isOver } = useDroppable({ id: `col:${status}`, data: { status } });
   return (
-    <section aria-label={label} data-testid={`column-${status}`} className="flex w-72 shrink-0 flex-col rounded-lg bg-muted/60">
+    <section aria-label={label} data-testid={`column-${status}`} className="flex min-w-[15rem] flex-1 flex-col rounded-lg bg-muted/60">
       <header className="flex items-center justify-between px-3 py-2.5">
         <h3 className="text-sm font-semibold">{label} <span className="ml-1 font-normal text-muted-foreground">{tasks.length}</span></h3>
         {canEdit && (

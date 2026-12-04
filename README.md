@@ -4,10 +4,10 @@
 
 A multi-tenant project management platform (think a compact Trello + Jira + Asana) built to demonstrate production-minded backend engineering: layered architecture, resource-level authorization, refresh-token rotation, real-time collaboration over WebSockets, background jobs, and a migration-driven PostgreSQL schema.
 
-> **Status:** runs end-to-end with `docker compose up --build` (demo data seeded automatically). See [Project status & honest limitations](#project-status--honest-limitations) for what is verified and what is still being stabilised.
+> **Status:** runs end-to-end with `docker compose up --build` (demo data seeded automatically), with backend, frontend and Playwright end-to-end tests passing in CI. See [Project status & honest limitations](#project-status--honest-limitations) for design trade-offs.
 
 ## Contents
-1. [Features](#features) · 2. [Tech stack](#tech-stack) · 3. [Architecture](#architecture) · 4. [Database](#database-er-diagram) · 5. [Directory structure](#directory-structure) · 6. [API](#api-reference) · 7. [Install & run](#installation--running) · 8. [Configuration](#environment-configuration) · 9. [Docker](#docker-setup) · 10. [Testing](#testing) · 11. [Demo credentials](#demo-credentials) · 12. [Screenshots](#screenshots) · 13. [Deployment](#deploying-to-a-cloud-vm) · 14. [Status](#project-status--honest-limitations) · 15. [Future work](#future-improvements) · 16. [Resume bullets](#resume-bullets)
+1. [Features](#features) · 2. [Tech stack](#tech-stack) · 3. [Architecture](#architecture) · 4. [Database](#database-er-diagram) · 5. [Directory structure](#directory-structure) · 6. [API](#api-reference) · 7. [Install & run](#installation--running) · 8. [Configuration](#environment-configuration) · 9. [Docker](#docker-setup) · 10. [Testing](#testing) · 11. [Demo credentials](#demo-credentials) · 12. [Screenshots](#screenshots) · 13. [Deployment](#deploying-to-a-cloud-vm) · 14. [Status](#project-status--honest-limitations) · 15. [Future work](#future-improvements)
 
 ## Features
 
@@ -249,7 +249,7 @@ taskflow/
 │   │   └── main.py       app factory, middleware, router mounting
 │   ├── alembic/          migrations
 │   ├── scripts/seed.py   demo data
-│   └── tests/            pytest suite (82 tests)
+│   └── tests/            pytest suite (87 tests)
 ├── frontend/src/
 │   ├── components/       ui/ primitives, layout/, task/ (KanbanBoard, TaskDrawer, …)
 │   ├── pages/            Dashboard, Projects, Project (board/list/overview/activity), MyTasks, Notifications, Members, Settings, auth
@@ -367,7 +367,7 @@ Production variant: `docker compose -f docker-compose.prod.yml --env-file .env u
 ## Testing
 
 ```bash
-# Backend — 82 tests; uses SQLite by default (schema built by the real Alembic migration).
+# Backend — 87 tests; uses SQLite by default (schema built by the real Alembic migration).
 cd backend && pip install -r requirements-dev.txt && pytest -q
 # …or against PostgreSQL, as CI does:
 TEST_DATABASE_URL=postgresql+psycopg://taskflow:taskflow@localhost:5432/taskflow_test pytest -q
@@ -434,7 +434,7 @@ Managed alternative: Render/Railway/Fly.io — deploy `backend/Dockerfile` as th
 
 **Verified working:** the full Docker Compose stack starts (PostgreSQL, Redis, migrations and seed, API, Celery worker and beat, Nginx-served frontend), and the UI works against the seeded data (see [Screenshots](#screenshots)). The frontend TypeScript type-check passes in CI.
 
-**Tested:** 82 backend tests, frontend component tests, and Playwright end-to-end flows run on every push in GitHub Actions.
+**Tested:** 87 backend tests (against PostgreSQL), frontend component tests, and Playwright end-to-end flows against the full Docker stack run on every push in GitHub Actions.
 
 **Known design limitations (deliberate):**
 * Tokens are kept in `localStorage` (simple, but exposed to XSS); the hardened alternative is an httpOnly refresh cookie plus an in-memory access token.
@@ -451,11 +451,3 @@ Managed alternative: Render/Railway/Fly.io — deploy `backend/Dockerfile` as th
 * SSO (OAuth/OIDC), 2FA, audit-log export
 * Webhooks and a public API-key scheme; Slack/GitHub integrations
 * Optimistic concurrency (ETags) for simultaneous edits to the same task
-
-## Resume bullets
-* Built **TaskFlow**, a multi-tenant project-management platform (FastAPI, SQLAlchemy 2.0, PostgreSQL, React/TypeScript) with a layered routes → services → repositories architecture and 80+ automated backend tests.
-* Designed JWT authentication with **refresh-token rotation and reuse detection**, access-token revocation via a Redis denylist, Argon2id hashing, and rate-limited auth endpoints.
-* Enforced **tenant isolation** at the resource level through chained dependency-injected contexts (workspace → project → task), with dedicated cross-workspace isolation tests.
-* Implemented **real-time Kanban collaboration** with WebSockets and Redis pub/sub (multi-worker safe, post-commit event emission, presence), plus drag-and-drop ordering using **fractional indexing** for O(1) moves.
-* Modelled a normalized PostgreSQL schema (17 tables) with Alembic migrations, composite indexes for hot queries, and N+1-free eager-loaded list endpoints with filtering, sorting and pagination.
-* Added Celery workers/beat for notifications, deadline reminders and token cleanup; containerised the stack with Docker Compose + Nginx and set up GitHub Actions (Postgres/Redis services, migration up/down check, frontend build, Playwright e2e).

@@ -400,9 +400,15 @@ Password-reset and invitation emails aren't sent in development — open `http:/
 
 Dark theme shown (a light theme is built in; toggle it from the top bar). Demo data is seeded automatically.
 
-| Dashboard | Analytics |
+| Kanban board | tasks drawer |
 |---|---|
-| ![Dashboard](docs/screenshots/dashboard.png) | ![Team productivity and project progress](docs/screenshots/analytics.png) |
+![Kanban board](docs/screenshots/board.png)
+
+![Task detail drawer](docs/screenshots/task-drawer.png)
+
+| Dashboard |
+|---|
+| ![Dashboard](docs/screenshots/dashboard.png) |
 
 | Projects | My tasks |
 |---|---|
@@ -412,10 +418,7 @@ Dark theme shown (a light theme is built in; toggle it from the top bar). Demo d
 |---|
 | ![Notifications](docs/screenshots/notifications.png) |
 
-<!-- Add these two once captured — they are the most important ones:
-![Kanban board](docs/screenshots/board.png)
-![Task detail drawer](docs/screenshots/task-drawer.png)
--->
+
 
 ## Deploying to a cloud VM
 
